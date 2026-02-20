@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QR Üretici</title>
+  <link rel="stylesheet" href="../assets/app.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="h1">QR Üretici</div>
+      <p class="muted" style="margin-top:0">ID gir → sabit link için QR üret.</p>
+
+      <div class="row">
+        <div class="grow">
+          <label class="muted small">Kanban ID (örn: K-001)</label>
+          <input id="idInput" class="input" placeholder="K-001" value="K-001" />
+          <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" id="genBtn">QR Üret</button>
+            <a class="btn" style="background:#111827" href="../u/?id=K-001">K-001 Sayfası</a>
+          </div>
+
+          <div class="h2">Oluşan Link</div>
+          <div class="muted small" id="linkText">—</div>
+        </div>
+
+        <div class="grow" style="display:flex;align-items:center;justify-content:center">
+          <div id="qrcode"></div>
+        </div>
+      </div>
+
+      <div class="footer">
+        İpucu: Etiket basarken QR yanında insan-okur ID (K-001) da yazsın.
+      </div>
+    </div>
+  </div>
+
+<script>
+  function baseUrl(){
+    // .../qr/ içindeyiz -> repo root'a dönmek için ../
+    // sonra u/?id=...
+    const u = new URL(window.location.href);
+    // /kanban-qr/qr/ -> /kanban-qr/
+    u.pathname = u.pathname.replace(/\/qr\/.*$/, "/");
+    u.search = "";
+    u.hash = "";
+    return u.toString();
+  }
+
+  let qr;
+
+  function make(){
+    const id = (document.getElementById("idInput").value || "").trim().toUpperCase();
+    const link = baseUrl() + "u/?id=" + encodeURIComponent(id);
+
+    document.getElementById("linkText").textContent = link;
+
+    const el = document.getElementById("qrcode");
+    el.innerHTML = "";
+    qr = new QRCode(el, {
+      text: link,
+      width: 220,
+      height: 220
+    });
+  }
+
+  document.getElementById("genBtn").addEventListener("click", make);
+  document.getElementById("idInput").addEventListener("keydown", (e)=>{
+    if(e.key === "Enter") make();
+  });
+
+  make();
+</script>
+</body>
+</html>
