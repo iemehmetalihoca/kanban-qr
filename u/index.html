@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kanban Ürün Bilgisi</title>
+  <link rel="stylesheet" href="../assets/app.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="row" style="align-items:flex-start;justify-content:space-between">
+        <div>
+          <div class="badge"><span class="dot" id="dot"></span> <span id="idText">K-???</span></div>
+          <div class="h1" id="urunText" style="margin-top:10px">Yükleniyor…</div>
+          <div class="muted" id="skuText"></div>
+        </div>
+        <div class="muted small" style="text-align:right">
+          <div>Son güncelleme</div>
+          <div style="font-weight:800;color:var(--text)" id="updText">—</div>
+        </div>
+      </div>
+
+      <hr />
+
+      <div id="content" class="kv"></div>
+
+      <div class="footer" id="hint"></div>
+    </div>
+  </div>
+
+<script>
+  function getId(){
+    const url = new URL(window.location.href);
+    return (url.searchParams.get("id") || "").trim().toUpperCase();
+  }
+
+  function setStatusDot(durum){
+    const dot = document.getElementById("dot");
+    const t = (durum || "").toLowerCase();
+    if(t.includes("serbest") || t.includes("ok")) dot.style.background = "var(--ok)";
+    else if(t.includes("bloke") || t.includes("kalite")) dot.style.background = "var(--bad)";
+    else dot.style.background = "var(--warn)";
+  }
+
+  function kvRow(k,v){
+    const kEl = document.createElement("div");
+    kEl.className = "k";
+    kEl.textContent = k;
+
+    const vEl = document.createElement("div");
+    vEl.className = "v";
+    vEl.textContent = v ?? "—";
+
+    return [kEl, vEl];
+  }
+
+  async function main(){
+    const id = getId();
+    const idText = document.getElementById("idText");
+    const urunText = document.getElementById("urunText");
+    const skuText = document.getElementById("skuText");
+    const updText = document.getElementById("updText");
+    const content = document.getElementById("content");
+    const hint = document.getElementById("hint");
+
+    if(!id){
+      idText.textContent = "ID yok";
+      urunText.textContent = "Bu sayfayı ?id=K-001 gibi açmalısın.";
+      hint.innerHTML = `Örnek: <a href="./?id=K-001">./?id=K-001</a>`;
+      return;
+    }
+
+    idText.textContent = id;
+
+    const res = await fetch("../data.json", { cache: "no-store" });
+    const db = await res.json();
+    const rec = db[id];
+
+    if(!rec){
+      urunText.textContent = "Kayıt bulunamadı";
+      skuText.textContent = "Bu ID data.json içinde yok.";
+      hint.innerHTML = `Kontrol et: <b>${id}</b> anahtarını data.json'a ekle.`;
+      return;
+    }
+
+    document.title = `${id} • ${rec.urun || "Ürün"}`;
+    urunText.textContent = rec.urun || "—";
+    skuText.textContent = rec.sku ? `SKU: ${rec.sku}` : "";
+    updText.textContent = rec.son_guncelleme || "—";
+    setStatusDot(rec.durum);
+
+    const fields = [
+      ["Parti (Lot)", rec.parti],
+      ["Üretim Tarihi", rec.uretim_tarihi],
+      ["SKT / TETT", rec.skt],
+      ["Miktar", rec.miktar],
+      ["Hedef Akışı", rec.hedef_akisi],
+      ["Durum", rec.durum]
+    ];
+
+    content.innerHTML = "";
+    fields.forEach(([k,v]) => {
+      const [kEl, vEl] = kvRow(k,v);
+      content.appendChild(kEl);
+      content.appendChild(vEl);
+    });
+
+    hint.textContent = "Not: Üretim öncesi sadece data.json içindeki bu kaydı güncelle; QR linki değişmez.";
+  }
+
+  main().catch(err=>{
+    document.getElementById("urunText").textContent = "Hata oluştu";
+    document.getElementById("hint").textContent = String(err);
+  });
+</script>
+</body>
+</html>
