@@ -1,0 +1,24 @@
+{
+  "K-001": {
+    "urun": "Maya 25kg",
+    "sku": "MYA-25",
+    "parti": "P-2026-02-20-01",
+    "uretim_tarihi": "2026-02-20",
+    "skt": "2026-08-20",
+    "miktar": "1 Palet (40 Koli)",
+    "hedef_akisi": "SHD-3 → SHD-2 → SHD-1",
+    "durum": "Serbest",
+    "son_guncelleme": "2026-02-20 14:30"
+  },
+  "K-002": {
+    "urun": "Maya 10kg",
+    "sku": "MYA-10",
+    "parti": "P-2026-02-20-02",
+    "uretim_tarihi": "2026-02-20",
+    "skt": "2026-07-20",
+    "miktar": "1 Palet (60 Koli)",
+    "hedef_akisi": "SHD-3 → SHD-2 → SHD-1",
+    "durum": "Bloke (Kalite)",
+    "son_guncelleme": "2026-02-20 15:05"
+  }
+}

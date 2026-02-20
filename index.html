@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kanban QR Demo</title>
+  <link rel="stylesheet" href="./assets/app.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="h1">Kanban QR Demo (GitHub Pages)</div>
+      <p class="muted" style="margin:0">
+        QR okutunca ürün bilgisi açılır. QR sabit, sen sadece <b>data.json</b> güncellersin.
+      </p>
+      <hr />
+      <div class="row">
+        <div class="grow">
+          <div class="h2">1) Ürün sayfası</div>
+          <p class="muted">Örn: <code>/u/?id=K-001</code></p>
+          <a class="btn" href="./u/?id=K-001">K-001’i Aç</a>
+          <a class="btn" style="margin-left:8px;background:#111827" href="./u/?id=K-002">K-002’yi Aç</a>
+        </div>
+        <div class="grow">
+          <div class="h2">2) QR üretici</div>
+          <p class="muted">Etiket basmak için hızlı QR üret.</p>
+          <a class="btn" href="./qr/">QR Üreticiye Git</a>
+        </div>
+      </div>
+
+      <div class="footer">
+        Not: GitHub Pages statik olduğu için “admin panel ile kayıt güncelleme” yok; güncelleme repo’daki <b>data.json</b> üzerinden yapılır.
+      </div>
+    </div>
+  </div>
+</body>
+</html>
